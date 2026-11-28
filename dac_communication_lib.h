@@ -13,6 +13,8 @@ extern "C" {
 #endif
 
 
+void DAC_init(void);
+void  DAC_Write(void);
 
 
 #ifdef	__cplusplus
