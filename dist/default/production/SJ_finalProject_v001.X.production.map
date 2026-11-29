@@ -7,7 +7,7 @@ Command:
   -p24FJ64GA002 \
   --mdfp=C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC24F-GA-GB_DFP/1.11.479/xc16 \
   -o \
-  dist/default/debug/SJ_finalProject_v001.X.debug.elf \
+  dist/default/production/SJ_finalProject_v001.X.production.elf \
   -Lc:/program files/microchip/xc16/v2.10/bin/bin/.. \
   -LC:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC24F-GA-GB_DFP/1.11.479/xc16/bin/../support/PIC24F/gld \
   -Lc:/program files/microchip/xc16/v2.10/bin/bin/../../lib \
@@ -18,16 +18,13 @@ Command:
   -Lc:/program files/microchip/xc16/v2.10/bin/bin/../../support/dsPIC33C/gld \
   -Lc:/program files/microchip/xc16/v2.10/bin/bin/../../support/dsPIC33E/gld \
   -Lc:/program files/microchip/xc16/v2.10/bin/bin/../../support/dsPIC33F/gld \
-  build/default/debug/finalProject_main_v001.o \
-  build/default/debug/dac_communication_lib.o \
-  build/default/debug/flash_storage_lib.o \
-  build/default/debug/audio_lib.o \
-  build/default/debug/audio_effects_lib.o \
-  build/default/debug/control_lib.o \
+  build/default/production/finalProject_main_v001.o \
+  build/default/production/dac_communication_lib.o \
+  build/default/production/flash_storage_lib.o \
+  build/default/production/audio_lib.o \
+  build/default/production/audio_effects_lib.o \
+  build/default/production/control_lib.o \
   --defsym=__MPLAB_BUILD=1 \
-  --defsym=__MPLAB_DEBUG=1 \
-  --defsym=__DEBUG=1 \
-  --defsym=__MPLAB_DEBUGGER_SIMULATOR=1 \
   -Tp24FJ64GA002.gld.00 \
   --stack=16 \
   --check-sections \
@@ -40,10 +37,10 @@ Command:
   --stackguard=16 \
   --no-force-link \
   --smart-io \
-  -Map=dist/default/debug/SJ_finalProject_v001.X.debug.map \
+  -Map=dist/default/production/SJ_finalProject_v001.X.production.map \
   --report-mem \
   --memorysummary \
-  dist/default/debug/memoryfile.xml \
+  dist/default/production/memoryfile.xml \
   -start-group \
   --library=c99-pic30-elf \
   --library=m-elf \
@@ -153,16 +150,13 @@ CONFIG1          0x00abfe           0x000002
 
 Linker script and memory map
 
-LOAD build/default/debug/finalProject_main_v001.o
-LOAD build/default/debug/dac_communication_lib.o
-LOAD build/default/debug/flash_storage_lib.o
-LOAD build/default/debug/audio_lib.o
-LOAD build/default/debug/audio_effects_lib.o
-LOAD build/default/debug/control_lib.o
+LOAD build/default/production/finalProject_main_v001.o
+LOAD build/default/production/dac_communication_lib.o
+LOAD build/default/production/flash_storage_lib.o
+LOAD build/default/production/audio_lib.o
+LOAD build/default/production/audio_effects_lib.o
+LOAD build/default/production/control_lib.o
                     0x0001                  __MPLAB_BUILD = 0x1
-                    0x0001                  __MPLAB_DEBUG = 0x1
-                    0x0001                  __DEBUG = 0x1
-                    0x0001                  __MPLAB_DEBUGGER_SIMULATOR = 0x1
 LOAD pPIC24Fxxx
 LOAD c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libfx-elf.a
                     0xabfc                  __CONFIG2 = 0xabfc
@@ -218,40 +212,40 @@ __CONFIG1
 
 .debug_info       0x000000        0x880
  *(.debug_info)
- .debug_info      0x000000        0x152 build/default/debug/finalProject_main_v001.o
- .debug_info      0x000152        0x16a build/default/debug/dac_communication_lib.o
- .debug_info      0x0002bc        0x169 build/default/debug/flash_storage_lib.o
- .debug_info      0x000425        0x17b build/default/debug/audio_lib.o
- .debug_info      0x0005a0        0x175 build/default/debug/audio_effects_lib.o
- .debug_info      0x000715        0x16b build/default/debug/control_lib.o
+ .debug_info      0x000000        0x152 build/default/production/finalProject_main_v001.o
+ .debug_info      0x000152        0x16a build/default/production/dac_communication_lib.o
+ .debug_info      0x0002bc        0x169 build/default/production/flash_storage_lib.o
+ .debug_info      0x000425        0x17b build/default/production/audio_lib.o
+ .debug_info      0x0005a0        0x175 build/default/production/audio_effects_lib.o
+ .debug_info      0x000715        0x16b build/default/production/control_lib.o
  *(.gnu.linkonce.wi.*)
 
 .debug_abbrev     0x000000        0x13a
  *(.debug_abbrev)
- .debug_abbrev    0x000000         0x36 build/default/debug/finalProject_main_v001.o
- .debug_abbrev    0x000036         0x34 build/default/debug/dac_communication_lib.o
- .debug_abbrev    0x00006a         0x34 build/default/debug/flash_storage_lib.o
- .debug_abbrev    0x00009e         0x34 build/default/debug/audio_lib.o
- .debug_abbrev    0x0000d2         0x34 build/default/debug/audio_effects_lib.o
- .debug_abbrev    0x000106         0x34 build/default/debug/control_lib.o
+ .debug_abbrev    0x000000         0x36 build/default/production/finalProject_main_v001.o
+ .debug_abbrev    0x000036         0x34 build/default/production/dac_communication_lib.o
+ .debug_abbrev    0x00006a         0x34 build/default/production/flash_storage_lib.o
+ .debug_abbrev    0x00009e         0x34 build/default/production/audio_lib.o
+ .debug_abbrev    0x0000d2         0x34 build/default/production/audio_effects_lib.o
+ .debug_abbrev    0x000106         0x34 build/default/production/control_lib.o
 
 .debug_line       0x000000        0x185
  *(.debug_line)
- .debug_line      0x000000         0x46 build/default/debug/finalProject_main_v001.o
- .debug_line      0x000046         0x47 build/default/debug/dac_communication_lib.o
- .debug_line      0x00008d         0x41 build/default/debug/flash_storage_lib.o
- .debug_line      0x0000ce         0x3b build/default/debug/audio_lib.o
- .debug_line      0x000109         0x41 build/default/debug/audio_effects_lib.o
- .debug_line      0x00014a         0x3b build/default/debug/control_lib.o
+ .debug_line      0x000000         0x46 build/default/production/finalProject_main_v001.o
+ .debug_line      0x000046         0x47 build/default/production/dac_communication_lib.o
+ .debug_line      0x00008d         0x41 build/default/production/flash_storage_lib.o
+ .debug_line      0x0000ce         0x3b build/default/production/audio_lib.o
+ .debug_line      0x000109         0x41 build/default/production/audio_effects_lib.o
+ .debug_line      0x00014a         0x3b build/default/production/control_lib.o
 
 .debug_frame      0x000000        0x1b0
  *(.debug_frame)
- .debug_frame     0x000000         0x2e build/default/debug/finalProject_main_v001.o
- .debug_frame     0x00002e         0x48 build/default/debug/dac_communication_lib.o
- .debug_frame     0x000076         0x48 build/default/debug/flash_storage_lib.o
- .debug_frame     0x0000be         0x62 build/default/debug/audio_lib.o
- .debug_frame     0x000120         0x48 build/default/debug/audio_effects_lib.o
- .debug_frame     0x000168         0x48 build/default/debug/control_lib.o
+ .debug_frame     0x000000         0x2e build/default/production/finalProject_main_v001.o
+ .debug_frame     0x00002e         0x48 build/default/production/dac_communication_lib.o
+ .debug_frame     0x000076         0x48 build/default/production/flash_storage_lib.o
+ .debug_frame     0x0000be         0x62 build/default/production/audio_lib.o
+ .debug_frame     0x000120         0x48 build/default/production/audio_effects_lib.o
+ .debug_frame     0x000168         0x48 build/default/production/control_lib.o
 
 .debug_loc
  *(.debug_loc)
@@ -263,17 +257,17 @@ __CONFIG1
                   0x000000        0x12b
  *(.debug_pubnames)
  .debug_pubnames
-                  0x000000         0x1b build/default/debug/finalProject_main_v001.o
+                  0x000000         0x1b build/default/production/finalProject_main_v001.o
  .debug_pubnames
-                  0x00001b         0x2d build/default/debug/dac_communication_lib.o
+                  0x00001b         0x2d build/default/production/dac_communication_lib.o
  .debug_pubnames
-                  0x000048         0x30 build/default/debug/flash_storage_lib.o
+                  0x000048         0x30 build/default/production/flash_storage_lib.o
  .debug_pubnames
-                  0x000078         0x3f build/default/debug/audio_lib.o
+                  0x000078         0x3f build/default/production/audio_lib.o
  .debug_pubnames
-                  0x0000b7         0x3c build/default/debug/audio_effects_lib.o
+                  0x0000b7         0x3c build/default/production/audio_effects_lib.o
  .debug_pubnames
-                  0x0000f3         0x38 build/default/debug/control_lib.o
+                  0x0000f3         0x38 build/default/production/control_lib.o
 
 .debug_ranges
  *(.debug_ranges)
@@ -281,17 +275,17 @@ __CONFIG1
 .debug_aranges    0x000000         0x90
  *(.debug_aranges)
  .debug_aranges
-                  0x000000         0x18 build/default/debug/finalProject_main_v001.o
+                  0x000000         0x18 build/default/production/finalProject_main_v001.o
  .debug_aranges
-                  0x000018         0x18 build/default/debug/dac_communication_lib.o
+                  0x000018         0x18 build/default/production/dac_communication_lib.o
  .debug_aranges
-                  0x000030         0x18 build/default/debug/flash_storage_lib.o
+                  0x000030         0x18 build/default/production/flash_storage_lib.o
  .debug_aranges
-                  0x000048         0x18 build/default/debug/audio_lib.o
+                  0x000048         0x18 build/default/production/audio_lib.o
  .debug_aranges
-                  0x000060         0x18 build/default/debug/audio_effects_lib.o
+                  0x000060         0x18 build/default/production/audio_effects_lib.o
  .debug_aranges
-                  0x000078         0x18 build/default/debug/control_lib.o
+                  0x000078         0x18 build/default/production/control_lib.o
                     0x0000                  WREG0 = 0x0
                     0x0000                  _WREG0 = 0x0
                     0x0002                  WREG1 = 0x2
@@ -876,38 +870,38 @@ LOAD c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a
 LOAD c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libm-elf.a
 LOAD c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-elf.a
 END GROUP
-OUTPUT(dist/default/debug/SJ_finalProject_v001.X.debug.elf elf32-pic30)
+OUTPUT(dist/default/production/SJ_finalProject_v001.X.production.elf elf32-pic30)
 LOAD default_isr
 
 .debug_pubtypes
                   0x000090         0x6c
  .debug_pubtypes
-                  0x000090         0x12 build/default/debug/finalProject_main_v001.o
+                  0x000090         0x12 build/default/production/finalProject_main_v001.o
  .debug_pubtypes
-                  0x0000a2         0x12 build/default/debug/dac_communication_lib.o
+                  0x0000a2         0x12 build/default/production/dac_communication_lib.o
  .debug_pubtypes
-                  0x0000b4         0x12 build/default/debug/flash_storage_lib.o
+                  0x0000b4         0x12 build/default/production/flash_storage_lib.o
  .debug_pubtypes
-                  0x0000c6         0x12 build/default/debug/audio_lib.o
+                  0x0000c6         0x12 build/default/production/audio_lib.o
  .debug_pubtypes
-                  0x0000d8         0x12 build/default/debug/audio_effects_lib.o
+                  0x0000d8         0x12 build/default/production/audio_effects_lib.o
  .debug_pubtypes
-                  0x0000ea         0x12 build/default/debug/control_lib.o
+                  0x0000ea         0x12 build/default/production/control_lib.o
 
 __c30_signature
                   0x0000fc         0x30
  __c30_signature
-                  0x0000fc          0x6 build/default/debug/finalProject_main_v001.o
+                  0x0000fc          0x6 build/default/production/finalProject_main_v001.o
  __c30_signature
-                  0x000102          0x6 build/default/debug/dac_communication_lib.o
+                  0x000102          0x6 build/default/production/dac_communication_lib.o
  __c30_signature
-                  0x000108          0x6 build/default/debug/flash_storage_lib.o
+                  0x000108          0x6 build/default/production/flash_storage_lib.o
  __c30_signature
-                  0x00010e          0x6 build/default/debug/audio_lib.o
+                  0x00010e          0x6 build/default/production/audio_lib.o
  __c30_signature
-                  0x000114          0x6 build/default/debug/audio_effects_lib.o
+                  0x000114          0x6 build/default/production/audio_effects_lib.o
  __c30_signature
-                  0x00011a          0x6 build/default/debug/control_lib.o
+                  0x00011a          0x6 build/default/production/control_lib.o
  __c30_signature
                   0x000120          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(crt0_standard.o)
  __c30_signature
@@ -915,27 +909,27 @@ __c30_signature
 
 .config_JTAGEN    0x00abfe          0x2
  .config_JTAGEN
-                  0x00abfe          0x2 build/default/debug/finalProject_main_v001.o
+                  0x00abfe          0x2 build/default/production/finalProject_main_v001.o
 
 .config_IESO      0x00abfc          0x2
- .config_IESO     0x00abfc          0x2 build/default/debug/finalProject_main_v001.o
+ .config_IESO     0x00abfc          0x2 build/default/production/finalProject_main_v001.o
 
 .text             0x0002ce         0x46
- .text            0x0002ce         0x12 build/default/debug/audio_lib.o
+ .text            0x0002ce         0x12 build/default/production/audio_lib.o
                   0x0002ce                  _audio_init
                   0x0002d4                  _audio_play
                   0x0002da                  _audio_stop
- .text            0x0002e0          0xc build/default/debug/dac_communication_lib.o
+ .text            0x0002e0          0xc build/default/production/dac_communication_lib.o
                   0x0002e0                  _DAC_init
                   0x0002e6                  _DAC_write
- .text            0x0002ec          0xc build/default/debug/flash_storage_lib.o
+ .text            0x0002ec          0xc build/default/production/flash_storage_lib.o
                   0x0002ec                  _flash_Init
                   0x0002f2                  _flash_Read
- .text            0x0002f8          0xc build/default/debug/audio_effects_lib.o
+ .text            0x0002f8          0xc build/default/production/audio_effects_lib.o
                   0x0002f8                  _effects_setVolume
                   0x0002fe                  _effects_process
- .text            0x000304          0xc build/default/debug/control_lib.o
+ .text            0x000304          0xc build/default/production/control_lib.o
                   0x000304                  _controls_init
                   0x00030a                  _controls_update
- .text            0x000310          0x4 build/default/debug/finalProject_main_v001.o
+ .text            0x000310          0x4 build/default/production/finalProject_main_v001.o
                   0x000310                  _main
