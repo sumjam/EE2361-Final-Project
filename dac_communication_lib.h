@@ -14,7 +14,7 @@ extern "C" {
 
 
 void DAC_init(void);
-void  DAC_Write(void);
+void DAC_write(void);
 
 
 #ifdef	__cplusplus

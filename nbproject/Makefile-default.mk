@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=finalProject_main_v001.c dac_communication_lib.c
+SOURCEFILES_QUOTED_IF_SPACED=finalProject_main_v001.c dac_communication_lib.c flash_storage_lib.c audio_lib.c audio_effects_lib.c control_lib.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/finalProject_main_v001.o ${OBJECTDIR}/dac_communication_lib.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/finalProject_main_v001.o.d ${OBJECTDIR}/dac_communication_lib.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/finalProject_main_v001.o ${OBJECTDIR}/dac_communication_lib.o ${OBJECTDIR}/flash_storage_lib.o ${OBJECTDIR}/audio_lib.o ${OBJECTDIR}/audio_effects_lib.o ${OBJECTDIR}/control_lib.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/finalProject_main_v001.o.d ${OBJECTDIR}/dac_communication_lib.o.d ${OBJECTDIR}/flash_storage_lib.o.d ${OBJECTDIR}/audio_lib.o.d ${OBJECTDIR}/audio_effects_lib.o.d ${OBJECTDIR}/control_lib.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/finalProject_main_v001.o ${OBJECTDIR}/dac_communication_lib.o
+OBJECTFILES=${OBJECTDIR}/finalProject_main_v001.o ${OBJECTDIR}/dac_communication_lib.o ${OBJECTDIR}/flash_storage_lib.o ${OBJECTDIR}/audio_lib.o ${OBJECTDIR}/audio_effects_lib.o ${OBJECTDIR}/control_lib.o
 
 # Source Files
-SOURCEFILES=finalProject_main_v001.c dac_communication_lib.c
+SOURCEFILES=finalProject_main_v001.c dac_communication_lib.c flash_storage_lib.c audio_lib.c audio_effects_lib.c control_lib.c
 
 
 
@@ -101,6 +101,30 @@ ${OBJECTDIR}/dac_communication_lib.o: dac_communication_lib.c  .generated_files/
 	@${RM} ${OBJECTDIR}/dac_communication_lib.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  dac_communication_lib.c  -o ${OBJECTDIR}/dac_communication_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/dac_communication_lib.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
+${OBJECTDIR}/flash_storage_lib.o: flash_storage_lib.c  .generated_files/flags/default/8383621caf524cc1872d2495b9763164de8cd3b2 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/flash_storage_lib.o.d 
+	@${RM} ${OBJECTDIR}/flash_storage_lib.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  flash_storage_lib.c  -o ${OBJECTDIR}/flash_storage_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/flash_storage_lib.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/audio_lib.o: audio_lib.c  .generated_files/flags/default/9b2962e77798b7bef68648037f996bca67ea61ab .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/audio_lib.o.d 
+	@${RM} ${OBJECTDIR}/audio_lib.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  audio_lib.c  -o ${OBJECTDIR}/audio_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/audio_lib.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/audio_effects_lib.o: audio_effects_lib.c  .generated_files/flags/default/5ef3471b8959440ef31a498150e56c532f0c16e4 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/audio_effects_lib.o.d 
+	@${RM} ${OBJECTDIR}/audio_effects_lib.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  audio_effects_lib.c  -o ${OBJECTDIR}/audio_effects_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/audio_effects_lib.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/control_lib.o: control_lib.c  .generated_files/flags/default/9a372b68920888be6dea8a54882e54af4490ef13 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/control_lib.o.d 
+	@${RM} ${OBJECTDIR}/control_lib.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  control_lib.c  -o ${OBJECTDIR}/control_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/control_lib.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SIMULATOR=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
 else
 ${OBJECTDIR}/finalProject_main_v001.o: finalProject_main_v001.c  .generated_files/flags/default/d1cad310c6f9aaa9197e0ba2324a823a6093ae15 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
@@ -113,6 +137,30 @@ ${OBJECTDIR}/dac_communication_lib.o: dac_communication_lib.c  .generated_files/
 	@${RM} ${OBJECTDIR}/dac_communication_lib.o.d 
 	@${RM} ${OBJECTDIR}/dac_communication_lib.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  dac_communication_lib.c  -o ${OBJECTDIR}/dac_communication_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/dac_communication_lib.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/flash_storage_lib.o: flash_storage_lib.c  .generated_files/flags/default/5599a71674d39e8abddade9dd0e7c122a042a09f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/flash_storage_lib.o.d 
+	@${RM} ${OBJECTDIR}/flash_storage_lib.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  flash_storage_lib.c  -o ${OBJECTDIR}/flash_storage_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/flash_storage_lib.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/audio_lib.o: audio_lib.c  .generated_files/flags/default/f60376fededca39a603ae2d4b475802c5261d260 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/audio_lib.o.d 
+	@${RM} ${OBJECTDIR}/audio_lib.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  audio_lib.c  -o ${OBJECTDIR}/audio_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/audio_lib.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/audio_effects_lib.o: audio_effects_lib.c  .generated_files/flags/default/a744ce16aa24cf4711f7b3bc8e48217368580e88 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/audio_effects_lib.o.d 
+	@${RM} ${OBJECTDIR}/audio_effects_lib.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  audio_effects_lib.c  -o ${OBJECTDIR}/audio_effects_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/audio_effects_lib.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/control_lib.o: control_lib.c  .generated_files/flags/default/7e50cb77b1840e8ecc8ec64a01222079d60ba3c9 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/control_lib.o.d 
+	@${RM} ${OBJECTDIR}/control_lib.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  control_lib.c  -o ${OBJECTDIR}/control_lib.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/control_lib.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
 endif
 

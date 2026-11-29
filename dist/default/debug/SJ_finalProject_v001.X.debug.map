@@ -19,6 +19,11 @@ Command:
   -Lc:/program files/microchip/xc16/v2.10/bin/bin/../../support/dsPIC33E/gld \
   -Lc:/program files/microchip/xc16/v2.10/bin/bin/../../support/dsPIC33F/gld \
   build/default/debug/finalProject_main_v001.o \
+  build/default/debug/dac_communication_lib.o \
+  build/default/debug/flash_storage_lib.o \
+  build/default/debug/audio_lib.o \
+  build/default/debug/audio_effects_lib.o \
+  build/default/debug/control_lib.o \
   --defsym=__MPLAB_BUILD=1 \
   --defsym=__MPLAB_DEBUG=1 \
   --defsym=__DEBUG=1 \
@@ -68,9 +73,9 @@ Default Scalar Model: Small
 section                    address   length (PC units)   length (bytes) (dec)
 -------                    -------   -----------------   --------------------
 .text                        0x200                0xce           0x135  (309)
-.text                        0x2ce                 0x4             0x6  (6)
+.text                        0x2ce                0x46            0x69  (105)
 
-                 Total "program" memory used (bytes):          0x13b  (315) <1%
+                 Total "program" memory used (bytes):          0x19e  (414) <1%
 
 
 "data" Memory  [Origin = 0x800, Length = 0x2000]
@@ -100,16 +105,38 @@ External Symbols in Program Memory (by address):
                   0x000252                  __data_init_standard
                   0x000252                  __data_init
                   0x0002c8                  __DefaultInterrupt
-                  0x0002ce                  _main
+                  0x0002ce                  _audio_init
+                  0x0002d4                  _audio_play
+                  0x0002da                  _audio_stop
+                  0x0002e0                  _DAC_init
+                  0x0002e6                  _DAC_write
+                  0x0002ec                  _flash_Init
+                  0x0002f2                  _flash_Read
+                  0x0002f8                  _effects_setVolume
+                  0x0002fe                  _effects_process
+                  0x000304                  _controls_init
+                  0x00030a                  _controls_update
+                  0x000310                  _main
 
 External Symbols in Program Memory (by name):
 
+                  0x0002e0                  _DAC_init
+                  0x0002e6                  _DAC_write
                   0x0002c8                  __DefaultInterrupt
                   0x000252                  __data_init
                   0x000252                  __data_init_standard
                   0x00023c                  __psv_init
                   0x000200                  __resetPRI
-                  0x0002ce                  _main
+                  0x0002ce                  _audio_init
+                  0x0002d4                  _audio_play
+                  0x0002da                  _audio_stop
+                  0x000304                  _controls_init
+                  0x00030a                  _controls_update
+                  0x0002fe                  _effects_process
+                  0x0002f8                  _effects_setVolume
+                  0x0002ec                  _flash_Init
+                  0x0002f2                  _flash_Read
+                  0x000310                  _main
 
 Memory Configuration
 
@@ -127,6 +154,11 @@ CONFIG1          0x00abfe           0x000002
 Linker script and memory map
 
 LOAD build/default/debug/finalProject_main_v001.o
+LOAD build/default/debug/dac_communication_lib.o
+LOAD build/default/debug/flash_storage_lib.o
+LOAD build/default/debug/audio_lib.o
+LOAD build/default/debug/audio_effects_lib.o
+LOAD build/default/debug/control_lib.o
                     0x0001                  __MPLAB_BUILD = 0x1
                     0x0001                  __MPLAB_DEBUG = 0x1
                     0x0001                  __DEBUG = 0x1
@@ -184,22 +216,42 @@ __CONFIG1
 .comment
  *(.comment)
 
-.debug_info       0x000000        0x152
+.debug_info       0x000000        0x880
  *(.debug_info)
  .debug_info      0x000000        0x152 build/default/debug/finalProject_main_v001.o
+ .debug_info      0x000152        0x16a build/default/debug/dac_communication_lib.o
+ .debug_info      0x0002bc        0x169 build/default/debug/flash_storage_lib.o
+ .debug_info      0x000425        0x17b build/default/debug/audio_lib.o
+ .debug_info      0x0005a0        0x175 build/default/debug/audio_effects_lib.o
+ .debug_info      0x000715        0x16b build/default/debug/control_lib.o
  *(.gnu.linkonce.wi.*)
 
-.debug_abbrev     0x000000         0x36
+.debug_abbrev     0x000000        0x13a
  *(.debug_abbrev)
  .debug_abbrev    0x000000         0x36 build/default/debug/finalProject_main_v001.o
+ .debug_abbrev    0x000036         0x34 build/default/debug/dac_communication_lib.o
+ .debug_abbrev    0x00006a         0x34 build/default/debug/flash_storage_lib.o
+ .debug_abbrev    0x00009e         0x34 build/default/debug/audio_lib.o
+ .debug_abbrev    0x0000d2         0x34 build/default/debug/audio_effects_lib.o
+ .debug_abbrev    0x000106         0x34 build/default/debug/control_lib.o
 
-.debug_line       0x000000         0x46
+.debug_line       0x000000        0x185
  *(.debug_line)
  .debug_line      0x000000         0x46 build/default/debug/finalProject_main_v001.o
+ .debug_line      0x000046         0x47 build/default/debug/dac_communication_lib.o
+ .debug_line      0x00008d         0x41 build/default/debug/flash_storage_lib.o
+ .debug_line      0x0000ce         0x3b build/default/debug/audio_lib.o
+ .debug_line      0x000109         0x41 build/default/debug/audio_effects_lib.o
+ .debug_line      0x00014a         0x3b build/default/debug/control_lib.o
 
-.debug_frame      0x000000         0x2e
+.debug_frame      0x000000        0x1b0
  *(.debug_frame)
  .debug_frame     0x000000         0x2e build/default/debug/finalProject_main_v001.o
+ .debug_frame     0x00002e         0x48 build/default/debug/dac_communication_lib.o
+ .debug_frame     0x000076         0x48 build/default/debug/flash_storage_lib.o
+ .debug_frame     0x0000be         0x62 build/default/debug/audio_lib.o
+ .debug_frame     0x000120         0x48 build/default/debug/audio_effects_lib.o
+ .debug_frame     0x000168         0x48 build/default/debug/control_lib.o
 
 .debug_loc
  *(.debug_loc)
@@ -208,18 +260,38 @@ __CONFIG1
  *(.debug_macinfo)
 
 .debug_pubnames
-                  0x000000         0x1b
+                  0x000000        0x12b
  *(.debug_pubnames)
  .debug_pubnames
                   0x000000         0x1b build/default/debug/finalProject_main_v001.o
+ .debug_pubnames
+                  0x00001b         0x2d build/default/debug/dac_communication_lib.o
+ .debug_pubnames
+                  0x000048         0x30 build/default/debug/flash_storage_lib.o
+ .debug_pubnames
+                  0x000078         0x3f build/default/debug/audio_lib.o
+ .debug_pubnames
+                  0x0000b7         0x3c build/default/debug/audio_effects_lib.o
+ .debug_pubnames
+                  0x0000f3         0x38 build/default/debug/control_lib.o
 
 .debug_ranges
  *(.debug_ranges)
 
-.debug_aranges    0x000000         0x18
+.debug_aranges    0x000000         0x90
  *(.debug_aranges)
  .debug_aranges
                   0x000000         0x18 build/default/debug/finalProject_main_v001.o
+ .debug_aranges
+                  0x000018         0x18 build/default/debug/dac_communication_lib.o
+ .debug_aranges
+                  0x000030         0x18 build/default/debug/flash_storage_lib.o
+ .debug_aranges
+                  0x000048         0x18 build/default/debug/audio_lib.o
+ .debug_aranges
+                  0x000060         0x18 build/default/debug/audio_effects_lib.o
+ .debug_aranges
+                  0x000078         0x18 build/default/debug/control_lib.o
                     0x0000                  WREG0 = 0x0
                     0x0000                  _WREG0 = 0x0
                     0x0002                  WREG1 = 0x2
@@ -808,18 +880,38 @@ OUTPUT(dist/default/debug/SJ_finalProject_v001.X.debug.elf elf32-pic30)
 LOAD default_isr
 
 .debug_pubtypes
-                  0x000018         0x12
+                  0x000090         0x6c
  .debug_pubtypes
-                  0x000018         0x12 build/default/debug/finalProject_main_v001.o
+                  0x000090         0x12 build/default/debug/finalProject_main_v001.o
+ .debug_pubtypes
+                  0x0000a2         0x12 build/default/debug/dac_communication_lib.o
+ .debug_pubtypes
+                  0x0000b4         0x12 build/default/debug/flash_storage_lib.o
+ .debug_pubtypes
+                  0x0000c6         0x12 build/default/debug/audio_lib.o
+ .debug_pubtypes
+                  0x0000d8         0x12 build/default/debug/audio_effects_lib.o
+ .debug_pubtypes
+                  0x0000ea         0x12 build/default/debug/control_lib.o
 
 __c30_signature
-                  0x00002a         0x12
+                  0x0000fc         0x30
  __c30_signature
-                  0x00002a          0x6 build/default/debug/finalProject_main_v001.o
+                  0x0000fc          0x6 build/default/debug/finalProject_main_v001.o
  __c30_signature
-                  0x000030          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(crt0_standard.o)
+                  0x000102          0x6 build/default/debug/dac_communication_lib.o
  __c30_signature
-                  0x000036          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(data_init_standard.o)
+                  0x000108          0x6 build/default/debug/flash_storage_lib.o
+ __c30_signature
+                  0x00010e          0x6 build/default/debug/audio_lib.o
+ __c30_signature
+                  0x000114          0x6 build/default/debug/audio_effects_lib.o
+ __c30_signature
+                  0x00011a          0x6 build/default/debug/control_lib.o
+ __c30_signature
+                  0x000120          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(crt0_standard.o)
+ __c30_signature
+                  0x000126          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(data_init_standard.o)
 
 .config_JTAGEN    0x00abfe          0x2
  .config_JTAGEN
@@ -828,6 +920,22 @@ __c30_signature
 .config_IESO      0x00abfc          0x2
  .config_IESO     0x00abfc          0x2 build/default/debug/finalProject_main_v001.o
 
-.text             0x0002ce          0x4
- .text            0x0002ce          0x4 build/default/debug/finalProject_main_v001.o
-                  0x0002ce                  _main
+.text             0x0002ce         0x46
+ .text            0x0002ce         0x12 build/default/debug/audio_lib.o
+                  0x0002ce                  _audio_init
+                  0x0002d4                  _audio_play
+                  0x0002da                  _audio_stop
+ .text            0x0002e0          0xc build/default/debug/dac_communication_lib.o
+                  0x0002e0                  _DAC_init
+                  0x0002e6                  _DAC_write
+ .text            0x0002ec          0xc build/default/debug/flash_storage_lib.o
+                  0x0002ec                  _flash_Init
+                  0x0002f2                  _flash_Read
+ .text            0x0002f8          0xc build/default/debug/audio_effects_lib.o
+                  0x0002f8                  _effects_setVolume
+                  0x0002fe                  _effects_process
+ .text            0x000304          0xc build/default/debug/control_lib.o
+                  0x000304                  _controls_init
+                  0x00030a                  _controls_update
+ .text            0x000310          0x4 build/default/debug/finalProject_main_v001.o
+                  0x000310                  _main
