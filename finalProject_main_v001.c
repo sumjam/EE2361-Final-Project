@@ -26,6 +26,8 @@
 #include "flash_storage_lib.h"
 #include "audio_effects_lib.h"
 #include "control_lib.h"
+//.test
+
 
 void setup(void){
     CLKDIVbits.RCDIV = 0; //Set RCDIV=1:1 (default 2:1) 32MHz or FCY/2=16M
