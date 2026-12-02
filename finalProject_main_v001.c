@@ -26,9 +26,18 @@
 #include "flash_storage_lib.h"
 #include "audio_effects_lib.h"
 #include "control_lib.h"
-//....
+
+void setup(void){
+    CLKDIVbits.RCDIV = 0; //Set RCDIV=1:1 (default 2:1) 32MHz or FCY/2=16M
+    AD1PCFG = 0x9FEC; //set pins 0,1 and 4 to analog
+    TRISBbits.TRISB3 = 1; 
+    TRISBbits.TRISB4 = 1;
+    TRISBbits.TRISB5 = 1;
+     
+}
 
 int main(void) {
+    setup();
     while(1){
     }
     return 0;
