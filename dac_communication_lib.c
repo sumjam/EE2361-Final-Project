@@ -27,8 +27,8 @@ void DAC_init(void){
     SPI1CON1 = 0; //clear SPICON1 register 
     SPI1CON2 = 0; //clear SPICON2 register
 
-    SPI1CON1bits.MSTEN = 1;
-    SPI1CON1bits.MODE16 = 1;
+    SPI1CON1bits.MSTEN = 1; //enable master mode
+    SPI1CON1bits.MODE16 = 1; //16 bit communication select bit
     SPI1CON1bits.CKP = 0;
     SPI1CON1bits.CKE = 1;
     SPI1CON1bits.SMP = 0;
