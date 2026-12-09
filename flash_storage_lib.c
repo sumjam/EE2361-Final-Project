@@ -106,7 +106,7 @@ static uint8_t flash_WaitBusy(void)
 
         checkCount++;
 
-        // Prevent waiting forever
+        // so we don't wait forever
         if(checkCount >= 100000UL){
             return 0;
         }
