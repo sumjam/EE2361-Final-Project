@@ -33,13 +33,14 @@ void flash_Init(void){
     SPI2CON1bits.CKE = 1;    // SPI mode 0
     SPI2CON1bits.SMP = 0;    // Sample in middle
 
-    // Configure SPI clock to 4 MHz
+    // Configure SPI clock to 4 MHz (FCY = 16 MHz)
     SPI2CON1bits.PPRE = 2; // Primary prescaler 4:1
     SPI2CON1bits.SPRE = 7; // Secondary prescaler 1:1
 
     SPI2STATbits.SPIROV = 0; // Clear overflow flag
     SPI2STATbits.SPIEN = 1;  // Enable SPI2
 }
+
 
 // Sends one byte to flash/returns the received byte
 static uint8_t flash_Transfer(uint8_t data){
@@ -52,6 +53,8 @@ static uint8_t flash_Transfer(uint8_t data){
 
     return (uint8_t)SPI2BUF; // Return received byte
 }
+
+
 // Reads the identification of the SPI flash chip
 uint32_t flash_ReadID(void){
 
@@ -61,7 +64,7 @@ uint32_t flash_ReadID(void){
 
     LATBbits.LATB7 = 0; // Select flash
 
-    flash_Transfer(0x9F); // JEDEC ID command (on SPI Flash Datasheet pg 21)
+    flash_Transfer(0x9F); // JEDEC ID command (Datasheet pg 21)
 
     manufacturer = flash_Transfer(0x00);
     memoryType = flash_Transfer(0x00);
@@ -74,6 +77,8 @@ uint32_t flash_ReadID(void){
            ((uint32_t)memoryType << 8) |
            capacity;
 }
+
+
 // Reads the flash status register
 static uint8_t flash_ReadStatus(void){
 
@@ -87,6 +92,28 @@ static uint8_t flash_ReadStatus(void){
 
     return status;
 }
+
+
+// Waits until the flash is no longer busy
+static uint8_t flash_WaitBusy(void){
+
+    uint32_t checkCount = 0;
+
+    // Check if the busy bit is 1
+    while(flash_ReadStatus() & 0x01){
+
+        checkCount++;
+
+        // Prevent waiting forever
+        if(checkCount >= 100000UL){
+            return 0;
+        }
+    }
+
+    return 1; // Flash is ready
+}
+
+
 // Enables writing and erasing of flash
 static uint8_t flash_WriteEnable(void){
 
@@ -99,12 +126,14 @@ static uint8_t flash_WriteEnable(void){
     // Check if write enable bit was set
     return (flash_ReadStatus() & 0x02) != 0;
 }
+
+
 // Erases one 4KB sector of flash
 uint8_t flash_EraseSector(uint32_t address){
 
     // Check that address is valid and sector aligned
     if(address >= 0x400000UL ||
-       (address & 0xFFFUL) != 0){
+       (address % 4096UL) != 0){
         return 0;
     }
 
@@ -132,6 +161,8 @@ uint8_t flash_EraseSector(uint32_t address){
     // Wait for erase to finish
     return flash_WaitBusy();
 }
+
+
 // Writes audio data within one flash page
 static uint8_t flash_WritePage(uint32_t address,
                                const uint8_t *data,
@@ -178,6 +209,8 @@ static uint8_t flash_WritePage(uint32_t address,
 
     return flash_WaitBusy();
 }
+
+
 // Writes data across multiple flash pages
 uint8_t flash_Write(uint32_t address,
                     const uint8_t *data,
@@ -193,27 +226,29 @@ uint8_t flash_Write(uint32_t address,
     while(length > 0){
 
         // Calculate remaining space in current page
-        uint16_t pageSpace = 256 - (address % 256UL);
+        uint16_t remainingPageSpace = 256 - (address % 256UL);
 
         // Determine how many bytes to write
-        uint16_t chunk = length;
+        uint16_t bytesToWrite = length;
 
-        if(chunk > pageSpace){
-            chunk = pageSpace;
+        if(bytesToWrite > remainingPageSpace){
+            bytesToWrite = remainingPageSpace;
         }
 
-        // Write the current chunk
-        if(!flash_WritePage(address, data, chunk)){
+        // Write the bytes that fit in the current page
+        if(!flash_WritePage(address, data, bytesToWrite)){
             return 0;
         }
 
-        address += chunk; // Move flash address
-        data += chunk;    // Move data pointer
-        length -= chunk;  // Update remaining bytes
+        address += bytesToWrite; // Move flash address
+        data += bytesToWrite;    // Move data pointer
+        length -= bytesToWrite;  // Update remaining bytes
     }
 
     return 1;
 }
+
+
 // Reads stored data from flash
 uint8_t flash_Read(uint32_t address,
                    uint8_t *data,
@@ -244,4 +279,3 @@ uint8_t flash_Read(uint32_t address,
 
     return 1;
 }
-
