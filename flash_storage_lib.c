@@ -80,7 +80,8 @@ uint32_t flash_ReadID(void){
 
 
 // Reads the flash status register
-static uint8_t flash_ReadStatus(void){
+static uint8_t flash_ReadStatus(void)
+{
 
     LATBbits.LATB7 = 0; // Select flash
 
@@ -95,7 +96,8 @@ static uint8_t flash_ReadStatus(void){
 
 
 // Waits until the flash is no longer busy
-static uint8_t flash_WaitBusy(void){
+static uint8_t flash_WaitBusy(void)
+{
 
     uint32_t checkCount = 0;
 
@@ -115,7 +117,8 @@ static uint8_t flash_WaitBusy(void){
 
 
 // Enables writing and erasing of flash
-static uint8_t flash_WriteEnable(void){
+static uint8_t flash_WriteEnable(void)
+{
 
     LATBbits.LATB7 = 0; // Select flash
 
@@ -129,7 +132,8 @@ static uint8_t flash_WriteEnable(void){
 
 
 // Erases one 4KB sector of flash
-uint8_t flash_EraseSector(uint32_t address){
+uint8_t flash_EraseSector(uint32_t address)
+{
 
     // Check that address is valid and sector aligned
     if(address >= 0x400000UL ||
@@ -164,9 +168,7 @@ uint8_t flash_EraseSector(uint32_t address){
 
 
 // Writes audio data within one flash page
-static uint8_t flash_WritePage(uint32_t address,
-                               const uint8_t *data,
-                               uint16_t length){
+static uint8_t flash_WritePage(uint32_t address, const uint8_t *data, uint16_t length){
 
     // Check that the data fits within one page
     if(length == 0 || length > 256 ||
@@ -212,9 +214,8 @@ static uint8_t flash_WritePage(uint32_t address,
 
 
 // Writes data across multiple flash pages
-uint8_t flash_Write(uint32_t address,
-                    const uint8_t *data,
-                    uint16_t length){
+uint8_t flash_Write(uint32_t address,   const uint8_t *data, uint16_t length)
+{
 
     // Check that the address and length are valid
     if(address >= 0x400000UL ||
@@ -250,9 +251,8 @@ uint8_t flash_Write(uint32_t address,
 
 
 // Reads stored data from flash
-uint8_t flash_Read(uint32_t address,
-                   uint8_t *data,
-                   uint16_t length){
+uint8_t flash_Read(uint32_t address,  uint8_t *data, uint16_t length)
+{
 
     // Check that the address and length are valid
     if(address >= 0x400000UL ||
