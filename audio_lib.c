@@ -21,7 +21,7 @@ volatile uint32_t vocals_index = 0;
 volatile uint32_t sfx_index = 0;
 
 //audio lengths
-volatile uint32_t drum_length = 0UL;
+volatile uint32_t drum_length = 20;
 volatile uint32_t bass_length = 0UL;
 volatile uint32_t vocals_length = 0UL;
 volatile uint32_t sfx_length = 0UL;
