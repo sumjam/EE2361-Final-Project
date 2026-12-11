@@ -8,6 +8,11 @@
 #ifndef AUDIO_UPLOAD_LIB_H
 #define	AUDIO_UPLOAD_LIB_H
 
+uint8_t upload_Begin(void);
+uint32_t get_length(void);
+uint8_t upload_Erase(uint32_t addr, uint32_t length);
+uint8_t get_audio(uint32_t addr, uint32_t length);
+
 #ifdef	__cplusplus
 extern "C" {
 #endif

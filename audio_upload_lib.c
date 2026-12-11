@@ -10,16 +10,47 @@
 #define ack_byte 0x06U
 
 //bridge beterrn UART and flash storage + connects UART and flash storage
+uint8_t upload_Begin(void){
+    //getting all the information that we need
+    //to specify which audio we r uploading
+    uint8_t track_ID = 0; //variable for track ID
+    uint32_t length = 0UL; //total number of bytes in the clip
+    uint32_t addr = 0UL; //starting address of the clip
+    
+    uart_sendByte(upload_byte);//specifies that audio upload is starting
+    length = get_length();//reads 4 bytes from UART and combines them as a 32 bit int
+    track_ID = uart_recieveByte();//get the track ID back from laptop
+    
+    if(length == 0UL){//fail safe for no audio being uploaded
+        return 0;
+    }
+    
+    addr = track_ID * 0x100000;//starting address for the track
+    
+    //erase the necessary sectors
+    if(upload_Erase(addr, length)==0){
+        return 0;//exit if failed
+    }
+    
+    //start recieving audio
+    uart_sendByte(ack_byte);//tells the python code we are done erasing
+    
+    //start collecting audio and write into the SPI flash
+    if (get_audio(addr, length) == 0){
+        return 0; //exit if failed
+    }
+    return 1; //upload was successful
+}
+
 uint32_t get_length(void){
-    //make space using uint8_t lengthbytes[4]
-    uint8_t lengthBytes[4] = {0,0,0,0};
+    //4 bytes needed to safely hold clip size
+    
+    uint8_t lengthBytes[4] = {0,0,0,0};//4 element array w/ byte data type
+    //4 bytes represents 4 billion bits (2^32)
     uint32_t clip_length = 0UL; //declare 32 bit length variable
     
-    //use uart_recieve that takes 2 arguments
-    uart_recieve(lengthbytes,4);
-    //^^ now we recieve the 4 bytes
-    
-    //now we need to combine the 4 bytes as a 32 bit integer
+    uart_receive(lengthbytes,4);
+    //combine the 4 bytes as a 32 bit integer
     clip_length = ((uint32_t)lengthBytes[0]) | 
                   ((uint32_t)lengthBytes[1] << 8) |
                   ((uint32_t)lengthBytes[1] << 16) |
@@ -29,42 +60,44 @@ uint32_t get_length(void){
 }
 
 uint8_t upload_Erase(uint32_t addr, uint32_t length){//clears the required flash/memory
-    //every sector is 4096 bytes
-    //amount of sectors is = (length+495)/4096)
-    //declare variables
-    uint32_t current_addr = addr;
+    //every sector is 4096 bytes <- the SPI flash erases in sectors
+    //amount of sectors is = (length+4095)/4096)
+    
+    uint32_t current_addr = addr;//address if the sector being erased
+    //dont want to mutate the addr being passed as an argument
+    
     if (length == 0UL){
-        return 0;
+        return 0;//no length = fail
     }
-    uint32_t sectors = (length + 4095) / sector_size;
-    for(int8_t i = 0UL; i < sectors; i++){
-        flash_EraseSector(current_addr);
-        current_addr += sector_size;
-        
+    
+    uint32_t sectors = (length + 4095) / sector_size; //calculate hoe many sectors should be erased
+    for(int32_t i = 0UL; i < sectors; i++){
+        flash_EraseSector(current_addr); //erase the sector at the current address
+        current_addr += sector_size;//move to next sector
     }
-    return 1;
+    return 1;//done erasing
 }
+
 //gets audio samples from UART
 uint8_t get_audio(uint32_t addr, uint32_t length){
     //buffer[256] //number of bytes we hold at a time
-    uint8_t buf[page_size];
-    uint8_t current_addr = addr;
+    uint8_t buf[page_size]; //256 bytes in ram
+    uint32_t current_addr = addr;
 
-    //while (length > 0) *if there even is audio
     while(length > 0UL){
-    //set bytesRecieve to 256 *if we have 500, we recieve 256
-        uint16_t byteRecieve = page_size;
-        //if (length < 256); bytesRecieve = length
+        uint16_t byteRecieve = page_size; //defaults to 256
+    
         if(length < page_size){
-            byteRecieve = (uint16_t)length;
+            byteRecieve = (uint16_t)length;//default to length
         }
-        //uart_recieve(buffer, byteRecieve);
-        uart_recieve(buf, byteRecieve);
-        //if (flash_Write(addr, buffer,byteRecieve)==0)//store in SPI flahs
+  
+        uart_receive(buf, byteRecieve); //take bytes from UART ->buf
+        
+        //write from buf to SPI flash
         if(flash_Write(current_addr, buf, byteRecieve) == 0){
          return 0;//return 0;
         }
-        uart_sendByte(ack_byte);//uart_sendByte(0x06); *confirmation to the python that we got bytes
+        uart_sendByte(ack_byte);//confirmation to the python that we got bytes
         current_addr += (uint32_t)byteRecieve;//addr+=256
         length -= (uint32_t)byteRecieve;//length -= bytesRecieve
     }
@@ -72,32 +105,6 @@ uint8_t get_audio(uint32_t addr, uint32_t length){
     return 1;//return 1
 }
 
-void upload_Begin(void){
-    //getting all the information that we need
-    //to specify which audio we r uploading
-    uint8_t track_ID = 0;
-    uint32_t length = 0UL;
-    uint32_t addr = 0UL;
-    
-    uart_sendByte(upload_byte);//uart_sendByte(0x55) *we wanna upload audio
-    length = get_length();//length = get_length
-    track_ID = uart_recieveByte();//track_ID = uart_recieveByte
-    
-    if(length == 0UL){
-        return 0;
-    }
-    addr = track_ID * 0x100000;
-    
-    if(upload_Erase(addr, length)==0){
-        return 0;//call upload_Erase(addr, length)
-    }
-    uart_sendByte(ack_byte);//uart_sendByte(0x06)
-    
-    if (get_audio(addr, length) == 0){
-        return 0;
-    }
-    
-    return 1; //upload was successful
-}
+
 
 
