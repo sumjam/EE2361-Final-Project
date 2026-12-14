@@ -32,7 +32,7 @@ void uart_Init(void){
 }
 
 // Sends one byte to laptop
-void uart_SendByte(uint8_t data){
+void uart_sendByte(uint8_t data){
 
     while(U1STAbits.UTXBF == 1){
         // Wait until transmit buffer has space
@@ -42,7 +42,7 @@ void uart_SendByte(uint8_t data){
 }
 
 // Receives one byte from laptop
-uint8_t uart_ReceiveByte(void){
+uint8_t uart_recieveByte(void){
 
     if(U1STAbits.OERR == 1){
         U1STAbits.OERR = 0; // Clear overflow
@@ -61,9 +61,9 @@ uint8_t uart_DataAvailable(void){
 }
 
 // Receives multiple bytes from laptop
-void uart_Receive(uint8_t *data, uint16_t length){
+void uart_receive(uint8_t *data, uint16_t length){
 
     for(uint16_t i = 0; i < length; i++){
-        data[i] = uart_ReceiveByte(); // Receive and store each byte
+        data[i] = uart_recieveByte(); // Receive and store each byte
     }
 }
