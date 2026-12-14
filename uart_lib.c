@@ -42,7 +42,7 @@ void uart_sendByte(uint8_t data){
 }
 
 // Receives one byte from laptop
-uint8_t uart_recieveByte(void){
+uint8_t uart_receiveByte(void){
 
     if(U1STAbits.OERR == 1){
         U1STAbits.OERR = 0; // Clear overflow
