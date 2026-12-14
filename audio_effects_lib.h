@@ -12,8 +12,11 @@
 extern "C" {
 #endif
 
-void effects_setVolume(void);
-void effects_process(void);
+void effects_setVolume(uint16_t adc_volume);
+void effects_setDistortion(uint16_t adc_distortion);
+int16_t effects_interpolate(uint16_t sample1, sample2);
+int16_t effects_process(int audio_samp);
+int16_t effects_DAC(int16_t process_samp);
 
 
 #ifdef	__cplusplus
