@@ -5,13 +5,13 @@
 #include "audio_effects_lib.h"
 #include "control_lib.h"
 
-
 //memory size, 16 bits, 0xffff, happens in one step, no need for peripherals registers
 volatile uint16_t volume1 = 0; //AN0, RA0
 volatile uint16_t distortion1 = 0; //AN1 RA1
-volatile uint16_t speed1 = 0; //AN4 RB2
+//volatile uint16_t speed1 = 0; //AN4 RB2
 
 #define num_buttons 3 //# of buttons being used
+
 
 //volume, distortion, 3 potentiometers, analog 
 //pic24, rb2, rb3, rb6
@@ -21,7 +21,12 @@ volatile uint16_t speed1 = 0; //AN4 RB2
 
 //0-1023
 
-//3 buttons
+//3 buttons 
+//RB7
+//RB8
+//RB9 
+
+
 /*
   void controls_init(void){
       AD1PCFG = 0xffff; //pins all digital pin
@@ -51,6 +56,26 @@ volatile uint16_t speed1 = 0; //AN4 RB2
   }
   
   */
+
+
+// delay in milliseconds
+void delay_ms(unsigned int ms){
+    while (ms-- > 0){
+        asm("repeat #15998");
+        asm("nop"); 
+    }
+}
+
+// delay in microseconds
+void delay_us(unsigned int us){
+    while (us-- > 0){
+        // 1us = 1000ns/62.5ns = 16 cycles. repeat is 1 cycle
+        asm("repeat #14");
+        asm("nop"); // 15 cycles
+    }
+}
+
+
 //buttons, potentiometers, analog pins, pic24 adc module
 //pressing button queues a sound n changing potentiometer will read volt 0-3.3V then convert to digital value
 void control_init(void){
@@ -58,28 +83,29 @@ void control_init(void){
     AD1PCFG = 0xffff; //all pins to digital 
     AD1PCFGbits.PCFG0 = 0; //RA0 AN0 volume pin 2
     AD1PCFGbits.PCFG1 = 0; //RA1 AN1 distortion pin 3
-    AD1PCFGbits.PCFG4 = 0; //RB2 AN4 speed pin 6
+    //AD1PCFGbits.PCFG4 = 0; //RB2 AN4 speed pin 6
     TRISAbits.TRISA0 = 1; //RA0 AN0 set as input for potentiometer 1
     TRISAbits.TRISA1 = 1; //RA1 AN1 set as input for potentiometer 2
-    TRISBbits.TRISB2 = 1; //RB2 AN4 set as input for potentiometer 3
+    //TRISBbits.TRISB2 = 1; //RB2 AN4 set as input for potentiometer 3
     AD1CON1 = 0x0000; //turn on configure 10bit adc 
     AD1CON2 = 0x0000; //0V to 3.3V
     AD1CON3 = 0x000f; //clk speed
     AD1CSSL = 0x0000; //adc1 cycles through channel scan mode is enabled scan one by one
     AD1CON1bits.ADON = 1; //turn adc on
-    TRISAbits.TRISA2 = 1; //RA2 CN30 pin 9 for button 1
-    TRISAbits.TRISA3 = 1; //RA3 CN29 pin 10 for button 2
-    TRISAbits.TRISA4 = 1; //RA4 CN0 pin 12 for button 3
-    CNPU2bits.CN30PUE = 1; //RA2 pull up for button 1
-    CNPU2bits.CN29PUE = 1; //RA3 pull up for button 2
-    CNPU1bits.CN0PUE = 1; //RA4 pull up for button 3
+    //buttons
+    TRISBbits.TRISB7 = 1; //RB7 CN23 pin 9 for button 1
+    TRISBbits.TRISB8 = 1; //RB8 CN22 pin 10 for button 2
+    TRISBbits.TRISB9 = 1; //RB9 CN21 pin 12 for button 3
+    CNPU2bits.CN23PUE = 1; //RB7 pull up for button 1
+    CNPU2bits.CN22PUE = 1; //RB8 pull up for button 2
+    CNPU2bits.CN21PUE = 1; //RB9 pull up for button 3
 }
 
 uint16_t control_ReadVolume(){
     //adc conversion for volume potentiometer pic24 pin n gives back digital value
     AD1CHS = 0; //RA0 AN0 pin 2 set to 0 to start off for potentiometer 1
     AD1CON1bits.SAMP = 1; //starting sampling volt flow to adc for pin 2 
-    for (int i = 0; i < 20; i++){} //delay so adc gets some volt reads for a few microseconds
+    delay_us(10); //delay so adc gets some volt reads for a few microseconds
     AD1CON1bits.SAMP = 0; //stop sampling then begin converting to # so like digital value
     while (AD1CON1bits.DONE == 0){
     
@@ -91,7 +117,7 @@ uint16_t control_ReadDistortion(){
     //adc conversion for distortion potentiometer n gives back digital value
     AD1CHS = 1; //RA1 AN1 pin 3 set to 0 to start off for potentiometer 2
     AD1CON1bits.SAMP = 1; //starting sampling volt flow to adc for pin 2 
-    for (int i = 0; i < 20; i++){} //delay so adc gets some volt reads for a few microseconds
+    delay_us(10); //delay so adc gets some volt reads for a few microseconds
     AD1CON1bits.SAMP = 0; //stop sampling then begin converting to # so like digital value
     while (AD1CON1bits.DONE == 0){
     
@@ -99,32 +125,35 @@ uint16_t control_ReadDistortion(){
     return ADC1BUF0; //returns digital value 0 to 1023
 }
 
+/*
 uint16_t control_ReadSpeed(){
     //adc conversion for speed potentiometer n gives back digital value
     AD1CHS = 4; //RA4 AN4 pin 6 set to 0 to start off for potentiometer 3
     AD1CON1bits.SAMP = 1; //starting sampling volt flow to adc for pin 2 
-    for (int i = 0; i < 20; i++){} //delay so adc gets some volt reads for a few microseconds
+    delay_us(10); //delay so adc gets some volt reads for a few microseconds
     AD1CON1bits.SAMP = 0; //stop sampling then begin converting to # so like digital value
     while (AD1CON1bits.DONE == 0){
     
     } //loop until done bit becomes 1
     return ADC1BUF0; //returns digital value 0 to 1023
 }
+*/
 
 bool control_ButtonPressed(int button_num){
     //reads state of button. if pressed or not pressed. 0 = pressed. 1 = released. 
+    //if (button_num == 1 && PORTBbits.RB7 == 0) return true;
     if (button_num == 1){ //button 1
-        if (PORTAbits.RA2 == 0){ //if RA2 CN30 pin 9 for button 1 being pressed
+        if (PORTBbits.RB7 == 0){ //if RB7 CN23 for button 1 being pressed
             return true; //button 1 pressed is true
         }
     }
     else if (button_num == 2){ //button 2
-        if (PORTAbits.RA3 == 0){ //if RA3 CN29 pin 10 for button 2 being pressed
+        if (PORTBbits.RB8 == 0){ //if RB8 CN22 for button 2 being pressed
             return true; //button 2 pressed is true
         }
     }
     else if (button_num == 3){ //button 3
-        if (PORTAbits.RA4 == 0){ //if RA4 CN0 pin 12 for button 3 being pressed
+        if (PORTBbits.RB9 == 0){ //if RB9 CN21 for button 3 being pressed
             return true; //button 3 pressed is true
         }
     }
@@ -157,10 +186,10 @@ bool control_Debounce(int button_num){
 
 void control_Update(void){
     //keep calling this func since it works w other funcs in this library
-    //pass read volume, distortion, speed values to the set effects setVolume setDistortion for effects library
+    //pass read volume, distortion values to the set effects setVolume setDistortion for effects library
     uint16_t volume = control_ReadVolume(); //read potentiometer 1 0 to 1023
     uint16_t distortion = control_ReadDistortion(); //read potentiometer 2
-    uint16_t speed = control_ReadSpeed(); //read potentiometer 3
+    //uint16_t speed = control_ReadSpeed(); //read potentiometer 3
     effects_setVolume(volume); //values r being sent to effects library for volume
     effects_setDistortion(distortion); //values r being sent to effects library for distortion
    // effects_setSpeed(speed); //values r being sent to effects library for speed
