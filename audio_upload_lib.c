@@ -50,12 +50,12 @@ uint32_t get_length(void){
     //4 bytes represents 4 billion bits (2^32)
     uint32_t clip_length = 0UL; //declare 32 bit length variable
     
-    uart_receive(lengthbytes,4);
+    uart_receive(lengthBytes,4);
     //combine the 4 bytes as a 32 bit integer
     clip_length = ((uint32_t)lengthBytes[0]) | 
                   ((uint32_t)lengthBytes[1] << 8) |
-                  ((uint32_t)lengthBytes[1] << 16) |
-                  ((uint32_t)lengthBytes[1] << 24);
+                  ((uint32_t)lengthBytes[2] << 16) |
+                  ((uint32_t)lengthBytes[3] << 24);
     
     return clip_length; //return clip_length
 }
