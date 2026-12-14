@@ -6,22 +6,31 @@
  */
 
 #ifndef AUDIO_EFFECTS_LIB_H
-#define	AUDIO_EFFECTS_LIB_H
+#define AUDIO_EFFECTS_LIB_H
 
-#ifdef	__cplusplus
+#include <stdint.h>
+
+#ifdef __cplusplus
 extern "C" {
 #endif
 
+// Set volume
 void effects_setVolume(uint16_t adc_volume);
+
+// Set distortion
 void effects_setDistortion(uint16_t adc_distortion);
-int16_t effects_interpolate(uint16_t sample1, sample2);
-int16_t effects_process(int audio_samp);
-int16_t effects_DAC(int16_t process_samp);
 
+// Find midpoint between samples
+int16_t effects_interpolate(int16_t sample1, int16_t sample2);
 
-#ifdef	__cplusplus
+// Apply audio effects
+int16_t effects_process(int16_t audio_samp);
+
+// Convert sample to DAC value
+uint16_t effects_DAC(int16_t process_samp);
+
+#ifdef __cplusplus
 }
 #endif
 
-#endif	/* AUDIO_EFFECTS_LIB_H */
-
+#endif
