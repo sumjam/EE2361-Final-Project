@@ -64,6 +64,6 @@ uint8_t uart_DataAvailable(void){
 void uart_receive(uint8_t *data, uint16_t length){
 
     for(uint16_t i = 0; i < length; i++){
-        data[i] = uart_recieveByte(); // Receive and store each byte
+        data[i] = uart_receiveByte(); // Receive and store each byte
     }
 }
