@@ -6,19 +6,25 @@ void flash_Init(void){
 
     SPI2STATbits.SPIEN = 0; // Disable SPI2 during setup
 
-    LATBbits.LATB7 = 1; // Flash deselected
+    // Configure flash pins as digital
+    AD1PCFGbits.PCFG9 = 1;
+    AD1PCFGbits.PCFG10 = 1;
+    AD1PCFGbits.PCFG11 = 1;
+    AD1PCFGbits.PCFG12 = 1;
 
-    TRISBbits.TRISB6 = 1; // Data input from flash
-    TRISBbits.TRISB7 = 0; // Chip select output
-    TRISBbits.TRISB8 = 0; // Data output to flash
-    TRISBbits.TRISB9 = 0; // Clock output
+    LATBbits.LATB15 = 1; // Flash deselected
+
+    TRISBbits.TRISB14 = 1; // Data input from flash
+    TRISBbits.TRISB15 = 0; // Chip select output
+    TRISBbits.TRISB12 = 0; // Data output to flash
+    TRISBbits.TRISB13 = 0; // Clock output
 
     // Unlock PPS
     __builtin_write_OSCCONL(OSCCON & 0xBF);
 
-    RPINR22bits.SDI2R = 6; // SPI2 input on RP6
-    RPOR4bits.RP8R = 10;   // SPI2 output on RP8
-    RPOR4bits.RP9R = 11;   // SPI2 clock on RP9
+    RPINR22bits.SDI2R = 14; // SPI2 input -> RP14
+    RPOR6bits.RP12R = 10; // SPI2 output -> RP12
+    RPOR6bits.RP13R = 11; // SPI2 clock -> RP13
 
     // Lock PPS
     __builtin_write_OSCCONL(OSCCON | 0x40);
@@ -62,7 +68,7 @@ uint32_t flash_ReadID(void){
     uint8_t memoryType;
     uint8_t capacity;
 
-    LATBbits.LATB7 = 0; // Select flash
+    LATBbits.LATB15 = 0; // Select flash
 
     flash_Transfer(0x9F); // JEDEC ID command (Datasheet pg 21)
 
@@ -70,7 +76,7 @@ uint32_t flash_ReadID(void){
     memoryType = flash_Transfer(0x00);
     capacity = flash_Transfer(0x00);
 
-    LATBbits.LATB7 = 1; // Deselect flash
+    LATBbits.LATB15 = 1; // Deselect flash
 
     // Combine the three received bytes into one ID
     return ((uint32_t)manufacturer << 16) |
@@ -83,13 +89,13 @@ uint32_t flash_ReadID(void){
 static uint8_t flash_ReadStatus(void)
 {
 
-    LATBbits.LATB7 = 0; // Select flash
+    LATBbits.LATB15 = 0; // Select flash
 
     flash_Transfer(0x05); // Read status command
 
     uint8_t status = flash_Transfer(0x00);
 
-    LATBbits.LATB7 = 1; // Deselect flash
+    LATBbits.LATB15 = 1; // Deselect flash
 
     return status;
 }
@@ -120,11 +126,11 @@ static uint8_t flash_WaitBusy(void)
 static uint8_t flash_WriteEnable(void)
 {
 
-    LATBbits.LATB7 = 0; // Select flash
+    LATBbits.LATB15 = 0; // Select flash
 
     flash_Transfer(0x06); // Write enable command
 
-    LATBbits.LATB7 = 1; // Deselect flash
+    LATBbits.LATB15 = 1; // Deselect flash
 
     // Check if write enable bit was set
     return (flash_ReadStatus() & 0x02) != 0;
@@ -151,7 +157,7 @@ uint8_t flash_EraseSector(uint32_t address)
         return 0;
     }
 
-    LATBbits.LATB7 = 0; // Select flash
+    LATBbits.LATB15 = 0; // Select flash
 
     flash_Transfer(0x20); // Sector erase command
 
@@ -160,7 +166,7 @@ uint8_t flash_EraseSector(uint32_t address)
     flash_Transfer((uint8_t)(address >> 8));
     flash_Transfer((uint8_t)address);
 
-    LATBbits.LATB7 = 1; // Start erase operation
+    LATBbits.LATB15 = 1; // Start erase operation
 
     // Wait for erase to finish
     return flash_WaitBusy();
@@ -193,7 +199,7 @@ static uint8_t flash_WritePage(uint32_t address, const uint8_t *data, uint16_t l
         return 0;
     }
 
-    LATBbits.LATB7 = 0; // Select flash
+    LATBbits.LATB15 = 0; // Select flash
 
     flash_Transfer(0x02); // Page program command
 
@@ -207,14 +213,14 @@ static uint8_t flash_WritePage(uint32_t address, const uint8_t *data, uint16_t l
         flash_Transfer(data[i]);
     }
 
-    LATBbits.LATB7 = 1; // Begin programming
+    LATBbits.LATB15 = 1; // Begin programming
 
     return flash_WaitBusy();
 }
 
 
 // Writes data across multiple flash pages
-uint8_t flash_Write(uint32_t address,   const uint8_t *data, uint16_t length)
+uint8_t flash_Write(uint32_t address, const uint8_t *data, uint16_t length)
 {
 
     // Check that the address and length are valid
@@ -251,7 +257,7 @@ uint8_t flash_Write(uint32_t address,   const uint8_t *data, uint16_t length)
 
 
 // Reads stored data from flash
-uint8_t flash_Read(uint32_t address,  uint8_t *data, uint16_t length)
+uint8_t flash_Read(uint32_t address, uint8_t *data, uint16_t length)
 {
 
     // Check that the address and length are valid
@@ -261,7 +267,7 @@ uint8_t flash_Read(uint32_t address,  uint8_t *data, uint16_t length)
         return 0;
     }
 
-    LATBbits.LATB7 = 0; // Select flash
+    LATBbits.LATB15 = 0; // Select flash
 
     flash_Transfer(0x03); // Read data command
 
@@ -275,7 +281,7 @@ uint8_t flash_Read(uint32_t address,  uint8_t *data, uint16_t length)
         data[i] = flash_Transfer(0x00);
     }
 
-    LATBbits.LATB7 = 1; // Deselect flash
+    LATBbits.LATB15 = 1; // Deselect flash
 
     return 1;
 }
