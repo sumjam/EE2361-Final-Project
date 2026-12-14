@@ -19,7 +19,7 @@ uint8_t upload_Begin(void){
     
     uart_sendByte(upload_byte);//specifies that audio upload is starting
     length = get_length();//reads 4 bytes from UART and combines them as a 32 bit int
-    track_ID = uart_recieveByte();//get the track ID back from laptop
+    track_ID = uart_receiveByte();//get the track ID back from laptop
     
     if(length == 0UL){//fail safe for no audio being uploaded
         return 0;
