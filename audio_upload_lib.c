@@ -3,6 +3,7 @@
 #include "audio_lib.h"
 #include "flash_storage_lib.h"
 #include "uart_lib.h"
+#include "audio_upload_lib.h"
 
 #define sector_size 4096UL
 #define page_size 256U
