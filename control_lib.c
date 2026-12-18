@@ -7,33 +7,32 @@
 
 #define num_buttons 3
 
-volatile uint16_t volume1 = 0;
-volatile uint16_t distortion1 = 0;
+//memory size, 16 bits, 0xffff, happens in one step, no need for peripherals registers
+volatile uint16_t volume1 = 0; //AN0, RA0
+volatile uint16_t distortion1 = 0; //AN1 RA1
 
-// Playing flags from audio library
+//playing flags from audio library
 extern volatile uint8_t drum_playing;
 extern volatile uint8_t bass_playing;
 extern volatile uint8_t vocals_playing;
 
-// Delay in milliseconds
+//delay in milliseconds
 void delay_ms(unsigned int ms){
-
     while(ms-- > 0){
         asm("repeat #15998");
         asm("nop");
     }
 }
 
-// Delay in microseconds
+//delay in microseconds
 void delay_us(unsigned int us){
-
     while(us-- > 0){
         asm("repeat #14");
         asm("nop");
     }
 }
 
-// Initialize potentiometers and buttons
+//initialize potentiometers and buttons
 void control_init(void){
 
     AD1CON1bits.ADON = 0; // Disable ADC during setup
