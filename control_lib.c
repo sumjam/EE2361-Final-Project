@@ -7,16 +7,16 @@
 
 #define num_buttons 3
 
-//memory size, 16 bits, 0xffff, happens in one step, no need for peripherals registers
+//Memory size, 16 bits, 0xffff, happens in one step, no need for peripherals registers
 volatile uint16_t volume1 = 0; //AN0, RA0
 volatile uint16_t distortion1 = 0; //AN1 RA1
 
-//playing flags from audio library
+//Playing flags from audio library
 extern volatile uint8_t drum_playing;
 extern volatile uint8_t bass_playing;
 extern volatile uint8_t vocals_playing;
 
-//delay in milliseconds
+//Delay in milliseconds
 void delay_ms(unsigned int ms){
     while(ms-- > 0){
         asm("repeat #15998");
@@ -24,7 +24,7 @@ void delay_ms(unsigned int ms){
     }
 }
 
-//delay in microseconds
+//Delay in microseconds
 void delay_us(unsigned int us){
     while(us-- > 0){
         asm("repeat #14");
@@ -35,30 +35,30 @@ void delay_us(unsigned int us){
 //initialize potentiometers and buttons
 void control_init(void){
 
-    AD1CON1bits.ADON = 0; // Disable ADC during setup
+    AD1CON1bits.ADON = 0; //Disable ADC during setup
 
-    // Configure analog pins
-    AD1PCFGbits.PCFG0 = 0; // RA0 -> AN0 volume
-    AD1PCFGbits.PCFG1 = 0; // RA1 -> AN1 distortion
+    //Configure analog pins
+    AD1PCFGbits.PCFG0 = 0; //RA0 -> AN0 volume
+    AD1PCFGbits.PCFG1 = 0; //RA1 -> AN1 distortion
 
-    TRISAbits.TRISA0 = 1; // Volume input
-    TRISAbits.TRISA1 = 1; // Distortion input
+    TRISAbits.TRISA0 = 1; //Volume input
+    TRISAbits.TRISA1 = 1; //Distortion input
 
-    // Configure ADC
-    AD1CON1 = 0x0000; // Manual sampling
-    AD1CON2 = 0x0000; // Use supply voltage as reference
-    AD1CON3 = 0x000F; // ADC clock
-    AD1CSSL = 0x0000; // Disable channel scanning
+    //Configure ADC
+    AD1CON1 = 0x0000; //Manual sampling
+    AD1CON2 = 0x0000; //Use supply voltage as reference
+    AD1CON3 = 0x000F; //ADC clock
+    AD1CSSL = 0x0000; //Disable channel scanning
     AD1CHS = 0x0000;
 
-    AD1CON1bits.ADON = 1; // Enable ADC
+    AD1CON1bits.ADON = 1;// Enable ADC
 
-    // Configure button inputs
-    TRISBbits.TRISB7 = 1; // Button 1 -> pin 16
-    TRISBbits.TRISB8 = 1; // Button 2 -> pin 17
-    TRISBbits.TRISB9 = 1; // Button 3 -> pin 18
+    //Configure button inputs
+    TRISBbits.TRISB7 = 1;// Button 1 -> pin 16
+    TRISBbits.TRISB8 = 1;// Button 2 -> pin 17
+    TRISBbits.TRISB9 = 1;// Button 3 -> pin 18
 
-    // Enable internal pull ups
+    //Enable internal pull ups
     CNPU2bits.CN23PUE = 1;
     CNPU2bits.CN22PUE = 1;
     CNPU2bits.CN21PUE = 1;
